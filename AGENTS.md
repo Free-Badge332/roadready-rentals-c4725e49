@@ -44,3 +44,5 @@ use the editor.
 
 ## Translation
 - Dashboard/admin/safety/verify text is translated at runtime by src/components/site/AutoTranslate.tsx using exact-English keys in src/lib/am-dictionary.ts; add an entry there for any new English UI string, because those pages do not use i18n keys.
+
+- Any signed-in role may open the renter hub (useRoleGate), because every account can rent and renter notifications link there.

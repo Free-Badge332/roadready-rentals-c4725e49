@@ -19,9 +19,10 @@ export function useRoleGate(role: Role) {
   useEffect(() => {
     if (auth.loading) return;
     if (!auth.session) void navigate({ to: "/signin", replace: true });
-    else if (auth.role && auth.role !== role) void navigate({ to: "/dashboard", replace: true });
+    // Every account can rent, so the renter hub is open to owners and admins too.
+    else if (auth.role && auth.role !== role && role !== "renter") void navigate({ to: "/dashboard", replace: true });
   }, [auth.loading, auth.session, auth.role, role, navigate]);
-  return { ...auth, ready: !auth.loading && !!auth.session && auth.role === role };
+  return { ...auth, ready: !auth.loading && !!auth.session && (auth.role === role || (role === "renter" && !!auth.role)) };
 }
 
 export function DashShell({ role, groups, active, onSelect, title, subtitle, actions, children }: {
