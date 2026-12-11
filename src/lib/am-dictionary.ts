@@ -1,6 +1,7 @@
 // Amharic translations for dashboard, admin, safety, verify and how-it-works text.
 // Keys are the exact English UI strings (whitespace-collapsed); applied by AutoTranslate.
 export const AM_DICT: Record<string, string> = {
+ "View update": "ዝርዝሩን ይመልከቱ",
  "Approved": "ጸድቋል",
  "approved": "ጸድቋል",
  "SUVs & 4x4": "SUV እና 4x4 መኪናዎች",

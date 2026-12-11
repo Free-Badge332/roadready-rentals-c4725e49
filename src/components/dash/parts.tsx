@@ -5,6 +5,8 @@ import { Children, Fragment, cloneElement, isValidElement, type ReactElement, ty
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
+import { useNavigate } from "@tanstack/react-router";
+import { notificationTarget } from "@/lib/notification-link";
 
 export function StatCard({ label, value, hint, tone = "accent" }: {
   icon?: LucideIcon; label: string; value: ReactNode; hint?: string; tone?: "accent" | "warning" | "primary" | "destructive";
@@ -241,6 +243,8 @@ export function DonutChart({ data }: { data: { name: string; value: number }[] }
 /** Notification feed shared by every role. */
 export function NotificationsPanel({ limit }: { limit?: number }) {
   const act = useAction();
+  const qc = useQueryClient();
+  const navigate = useNavigate();
   const { data = [] } = useQuery({
     queryKey: ["notifications", "list", limit],
     queryFn: async () => {
@@ -257,14 +261,14 @@ export function NotificationsPanel({ limit }: { limit?: number }) {
       {data.length === 0 ? <Empty text="You're all caught up." /> : (
         <ul className="-my-2 divide-y divide-border">
           {data.map((n) => (
-            <li key={n.id} className="flex gap-3 py-3">
+            <li key={n.id}><button type="button" className="flex w-full gap-3 py-3 text-left hover:bg-muted/50" onClick={() => { if (!n.read) void supabase.from("notifications").update({ read: true }).eq("id", n.id).then(() => qc.invalidateQueries({ queryKey: ["notifications"] })); void navigate({ href: notificationTarget(n.link) }); }}>
               <span className={cn("mt-1.5 h-2 w-2 shrink-0 rounded-full", n.read ? "bg-border" : "bg-accent")} />
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-medium">{n.title}</p>
                 {n.body && <p className="text-sm text-muted-foreground">{n.body}</p>}
               </div>
               <span className="shrink-0 text-xs text-muted-foreground">{ago(n.created_at)}</span>
-            </li>
+            </button></li>
           ))}
         </ul>
       )}
